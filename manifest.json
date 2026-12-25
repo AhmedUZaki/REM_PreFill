@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "REM PreFill",
+  "version": "1.7.0",
+  "minimum_chrome_version": "121",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "rem-prefill@local.invalid",
+      "strict_min_version": "127.0"
+    }
+  },
+  "description": "Click the toolbar icon to start one REM attempt with the saved catalogue number.",
+  "action": {
+    "default_title": "REM PreFill"
+  },
+  "options_ui": {
+    "page": "settings.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://wrem.sis.yorku.ca/Apps/WebObjects/REM.woa/*"
+      ],
+      "js": [
+        "add_selector.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "contextMenus"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  }
+}
